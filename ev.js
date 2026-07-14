@@ -37,6 +37,10 @@ app.get("/test", (req, res) => {
     res.send("hello")
 })
 
+app.post("/view-ev", async (req, res) => {
+    const cars=await Car.find()
+    res.json(cars)
+  
 app.post("/add-ev", async (req,res) => {
     await Car.create(req.body)
     res.json({"status" : "success"})
