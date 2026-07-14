@@ -15,7 +15,7 @@ mongoose.connect("mongodb+srv://adrian:adrian123@cluster0.veegpvo.mongodb.net/ev
         console.log(err)
 ))
 
-const Station=mongoose.model("Stations", new mongoose.Schema(
+const Car=mongoose.model("Cars", new mongoose.Schema(
     {
         bookingID: String,
         ownerName: String,
@@ -35,6 +35,11 @@ const Station=mongoose.model("Stations", new mongoose.Schema(
 
 app.get("/test", (req, res) => {
     res.send("hello")
+})
+
+app.post("/add-ev", async (req,res) => {
+    await Car.create(req.body)
+    res.json({"status" : "success"})
 })
 
 app.listen(3000,() => {
